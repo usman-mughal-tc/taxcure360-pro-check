@@ -39,7 +39,7 @@ Not a Pro Member:
 { "isProMember": false }
 ```
 
-If `GHL_PIT_TOKEN` or `CHECKOUT_API_KEY` is missing:
+If `TAXCURE360_GHL_TOKEN` or `CHECKOUT_API_KEY` is missing:
 
 ```json
 { "error": "Service not configured" }
@@ -58,4 +58,4 @@ npm install
 npm run dev
 ```
 
-Set `GHL_PIT_TOKEN` and `CHECKOUT_API_KEY` in the published app secrets. The GoHighLevel token is a Private Integration Token with contacts read access for the TaxCure360 sub-account. Checkout pages and the status-page test form send `CHECKOUT_API_KEY` on each lookup.
+Set `TAXCURE360_GHL_TOKEN` and `CHECKOUT_API_KEY` in the published app secrets. The GoHighLevel token is a Private Integration Token with contacts read access for the TaxCure360 sub-account. Checkout pages and the status-page test form send `CHECKOUT_API_KEY` on each lookup.

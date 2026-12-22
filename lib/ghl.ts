@@ -113,7 +113,7 @@ function findMatchingContact(contacts: GhlContact[], email: string): GhlContact 
 }
 
 export async function checkProMember(rawEmail: unknown): Promise<ProCheckResult> {
-  const token = process.env.GHL_PIT_TOKEN?.trim();
+  const token = process.env.TAXCURE360_GHL_TOKEN?.trim();
   if (!token) {
     return { ok: false, status: 503, error: "Service not configured" };
   }
@@ -141,5 +141,5 @@ export async function checkProMember(rawEmail: unknown): Promise<ProCheckResult>
 }
 
 export function isConfigured(): boolean {
-  return Boolean(process.env.GHL_PIT_TOKEN?.trim());
+  return Boolean(process.env.TAXCURE360_GHL_TOKEN?.trim());
 }
