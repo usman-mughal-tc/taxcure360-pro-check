@@ -1,18 +1,29 @@
 # TaxCure360 Pro Member Check
 
-Lightweight public API used by TaxCure360 2-step checkout to confirm whether an email belongs to a Pro Member.
+Checkout API used by TaxCure360 2-step checkout to confirm whether an email belongs to a Pro Member.
 
-## Endpoints
+## Endpoint
 
 - `POST /api/check-pro-member` with JSON `{ "email": "member@example.com" }`
-- `GET /api/check-pro-member?email=member@example.com`
 - `OPTIONS /api/check-pro-member` for CORS preflight
 
-CORS headers:
+Every lookup must include the shared checkout secret as either:
 
-- `Access-Control-Allow-Origin: *`
-- `Access-Control-Allow-Methods: GET, POST, OPTIONS`
-- `Access-Control-Allow-Headers: Content-Type`
+- `x-checkout-key: <CHECKOUT_API_KEY>`
+- `Authorization: Bearer <CHECKOUT_API_KEY>`
+
+Missing or invalid keys return `401` `{ "error": "Unauthorized" }`.
+
+## CORS
+
+Browser calls are allowed only from:
+
+- `https://api.taxcure360.com`
+- `https://app.taxcure360.com`
+- `https://taxcure360.com`
+- `https://www.taxcure360.com`
+
+Allowed request headers: `Content-Type`, `Authorization`, `x-checkout-key`.
 
 ## Responses
 
@@ -28,7 +39,7 @@ Not a Pro Member:
 { "isProMember": false }
 ```
 
-If `GHL_PIT_TOKEN` is missing:
+If `GHL_PIT_TOKEN` or `CHECKOUT_API_KEY` is missing:
 
 ```json
 { "error": "Service not configured" }
@@ -47,4 +58,4 @@ npm install
 npm run dev
 ```
 
-Set `GHL_PIT_TOKEN` in the published app secrets. The token is a GoHighLevel Private Integration Token with contacts read access for the TaxCure360 sub-account.
+Set `GHL_PIT_TOKEN` and `CHECKOUT_API_KEY` in the published app secrets. The GoHighLevel token is a Private Integration Token with contacts read access for the TaxCure360 sub-account. Checkout pages and the status-page test form send `CHECKOUT_API_KEY` on each lookup.

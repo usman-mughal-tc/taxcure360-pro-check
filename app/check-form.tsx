@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 
 export function CheckForm() {
   const [email, setEmail] = useState("");
+  const [checkoutKey, setCheckoutKey] = useState("");
   const [pending, setPending] = useState(false);
   const [output, setOutput] = useState("Submit an email to see the JSON response.");
 
@@ -13,7 +14,10 @@ export function CheckForm() {
     try {
       const response = await fetch("/api/check-pro-member", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-checkout-key": checkoutKey,
+        },
         body: JSON.stringify({ email }),
       });
       const data = await response.json();
@@ -28,16 +32,27 @@ export function CheckForm() {
   return (
     <form onSubmit={onSubmit}>
       <label htmlFor="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        required
+        placeholder="member@example.com"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+      />
+      <label htmlFor="checkout-key">Checkout key</label>
       <div className="row">
         <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
+          id="checkout-key"
+          name="checkout-key"
+          type="password"
+          autoComplete="off"
           required
-          placeholder="member@example.com"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
+          placeholder="Paste CHECKOUT_API_KEY"
+          value={checkoutKey}
+          onChange={(event) => setCheckoutKey(event.target.value)}
         />
         <button type="submit" disabled={pending}>
           {pending ? "Checking…" : "Check"}

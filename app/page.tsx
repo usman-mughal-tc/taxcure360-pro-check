@@ -1,10 +1,11 @@
+import { checkoutKeyConfigured } from "@/lib/auth";
 import { isConfigured } from "@/lib/ghl";
 import { CheckForm } from "./check-form";
 
 export const dynamic = "force-dynamic";
 
 export default function HomePage() {
-  const configured = isConfigured();
+  const configured = isConfigured() && checkoutKeyConfigured();
 
   return (
     <main>
@@ -22,7 +23,7 @@ export default function HomePage() {
             <p className="hint">JSON API at <code>/api/check-pro-member</code></p>
           </div>
           <span className={configured ? "pill ok" : "pill warn"}>
-            {configured ? "Ready" : "Waiting for GHL_PIT_TOKEN"}
+            {configured ? "Ready" : "Waiting for secrets"}
           </span>
         </div>
       </section>
@@ -30,17 +31,18 @@ export default function HomePage() {
       <section className="card">
         <h2>Quick test</h2>
         <p className="hint">
-          Enter an email to call <code>POST /api/check-pro-member</code>. The
-          response never includes contact details.
+          Enter an email and the checkout key to call{" "}
+          <code>POST /api/check-pro-member</code>. The response never includes
+          contact details.
         </p>
         <CheckForm />
       </section>
 
       <section className="card">
         <p className="meta">
-          Callers may use <code>GET /api/check-pro-member?email=...</code> or
-          POST <code>{`{ "email": "..." }`}</code>. CORS is enabled for
-          taxcure360.com and GoHighLevel preview pages.
+          Callers must POST <code>{`{ "email": "..." }`}</code> with{" "}
+          <code>x-checkout-key</code> or <code>Authorization: Bearer</code>.
+          Browser calls are limited to the TaxCure360 checkout origins.
         </p>
       </section>
     </main>
