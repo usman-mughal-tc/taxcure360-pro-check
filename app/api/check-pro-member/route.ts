@@ -33,6 +33,11 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const contentLength = Number(request.headers.get("content-length") || "0");
+  if (Number.isFinite(contentLength) && contentLength > 2048) {
+    return json({ error: "Request too large" }, 413);
+  }
+
   let body: unknown;
   try {
     body = await request.json();
